@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>LMSController configuration page</title>
+		<link rel='stylesheet' type='text/css' href='css/slate.min.css'>
+		<script src='js/slate.min.js'></script>
+		<style>
+			.title {
+			padding: 15px 10px;
+				 text-transform: uppercase;
+				 font-family: 'PT Sans', sans-serif;
+				 font-size: 1.2em;
+				 font-weight: 500;
+			color: #888888;
+			       text-align: center;
+			}
+		</style>
+	</head>
+
+	<body>
+		<h1 class='title'>LMSController configuration page</h1>
+
+		<div class='item-container'>
+			<div class='item-container-content'>
+				<div class='item'>
+					Use this configuration page to configure your Logitech Media Player URL.
+				</div>
+			</div>
+		</div>
+
+		<div class="item-container">
+			<div class="item-container-header">protocol</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="protocol" name="protocol" placeholder="http or https">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+		<div class="item-container">
+			<div class="item-container-header">IP address</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="ip" name="ip" placeholder="IP address">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+		<div class="item-container">
+			<div class="item-container-header">port</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="port" name="port" placeholder="port">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+		<div class="item-container">
+			<div class="item-container-header">user</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="user" name="user" placeholder="leave empty if no pw needed">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+		<div class="item-container">
+			<div class="item-container-header">password</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="password" name="password" placeholder="password">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+        <div class="item-container">
+          <div class="item-container-header">vibration feedback</div>
+          <div class="item-container-content">
+            <label class="item" style="height: 28px;">
+                <input type="checkbox" class="item-toggle" id="vibration" name="vibration" >
+            </label>
+          </div>
+        </div>
+
+        <div class="item-container">
+          <div class="item-container-header">sort players by usage</div>
+          <div class="item-container-content">
+            <label class="item" style="height: 28px;">
+                <input type="checkbox" class="item-toggle" id="dynsort" name="dynsort" >
+            </label>
+          </div>
+        </div>
+
+        <div class="item-container">
+          <div class="item-container-header">show stream info when paused</div>
+          <div class="item-container-content">
+            <label class="item" style="height: 28px;">
+                <input type="checkbox" class="item-toggle" id="streampause" name="streampause" >
+            </label>
+          </div>
+        </div>
+
+		<div class="item-container">
+			<div class="item-container-header">volume increment</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="increment" name="increment" placeholder="5">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+		<div class="item-container">
+			<div class="item-container-header">menu skip items</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="menuskip" name="menuskip" placeholder="Sports|News|Talk">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+		<div class="item-container">
+			<div class="item-container-header">menu show items</div>
+            <div class="item-container-content">
+                <label class="item">
+                    <div class="item-input-wrapper">
+                        <input type="text" class="item-input" id="menushow" name="menushow" placeholder="New Music|Music Folder">
+                    </div>
+                </label>
+            </div>
+		</div>
+
+        <div class="item-container">
+          <div class="item-container-header">debug log</div>
+          <div class="item-container-content">
+            <label class="item" style="height: 28px;">
+                <input type="checkbox" class="item-toggle" id="debug" name="debug" >
+            </label>
+          </div>
+        </div>
+
+		<div class='item-container'>
+			<div class='button-container'>
+				<input id='submit_button' type='button' class='item-button' value='SUBMIT'>
+			</div>
+		</div>
+	</body>
+	<script>
+    var json = {};
+	window.onload = function() {
+	  updateSettings();
+	};
+
+	//Setup to allow easy adding more options later
+	function saveOptions() {
+		var protocol = document.getElementById("protocol");
+		var ip = document.getElementById("ip");
+		var port = document.getElementById("port");
+		var user = document.getElementById("user");
+		var password = document.getElementById("password");
+		var increment = document.getElementById("increment");
+		var vibration = document.getElementById("vibration");
+		var dynsort = document.getElementById("dynsort");
+		var streampause = document.getElementById("streampause");
+		var menuskip = document.getElementById("menuskip");
+		var menushow = document.getElementById("menushow");
+		var debug = document.getElementById("debug");
+
+		var options = {
+			"protocol": protocol.value,
+			"ip": ip.value,
+			"port": port.value,
+			"user": user.value,
+			"password": password.value,
+			"increment": increment.value,
+			"vibration": vibration.checked,
+			"dynsort": dynsort.checked,
+			"streampause": streampause.checked,
+			"menuskip": menuskip.value,
+			"menushow": menushow.value,
+			"debug": debug.checked
+		}
+
+		return options;
+	};
+
+	var submitButton = document.getElementById("submit_button");
+	submitButton.addEventListener("click", 
+		function() {
+			console.log("Submit");
+
+			var options = saveOptions();
+            var returnURL = json.return_to + encodeURIComponent(JSON.stringify(options));
+            location.href = returnURL;
+		}, 
+	false);
+
+	function updateSettings() {
+        var settings = {};
+        if (window.location.search != '?null') {
+			settings = decodeURIComponent(window.location.search).replace('?','');
+        } else {
+            settings = '{"protocol":"http","ip":"192.168.0.1","port":"9000","increment":"5"}';
+        }
+        if (settings.search('return_to')<0) {
+            json = JSON.parse(settings);
+            if (json.protocol) {
+                document.getElementById("protocol").value = json.protocol;
+            }
+            if (json.ip) {
+                document.getElementById("ip").value = json.ip;
+            }
+            if (json.port) {
+                document.getElementById("port").value = json.port;
+            }
+            if (json.user) {
+                document.getElementById("user").value = json.user;
+            }
+            if (json.password) {
+                document.getElementById("password").value = json.password;
+            }
+            if (json.increment) {
+                document.getElementById("increment").value = json.increment;
+            }
+            if (json.vibration) {
+                document.getElementById("vibration").checked = json.vibration;
+            }
+            if (json.dynsort) {
+                document.getElementById("dynsort").checked = json.dynsort;
+            }
+            if (json.streampause) {
+                document.getElementById("streampause").checked = json.streampause;
+            }
+            if (json.menuskip) {
+                document.getElementById("menuskip").value = json.menuskip;
+            }
+            if (json.menushow) {
+                document.getElementById("menushow").value = json.menushow;
+            }
+            if (json.debug) {
+                document.getElementById("debug").checked = json.debug;
+            }
+            json.return_to = 'pebblejs://close#';
+        } else {
+            json.return_to = settings;
+        }
+    }
+	</script>
+</html>
